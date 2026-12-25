@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" fill="none" stroke="#dd6a18" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+ <g id="bird" stroke-width="3"><path d="M0 0q8 -2 13 5Q17 -3 26 -3"/></g>
+ <pattern id="win" width="9" height="12" patternUnits="userSpaceOnUse"><path d="M3 3v4"/></pattern>
+ <g id="tower"><path d="M0 0v-112h3v-8h4q4 -11 10 0h4v8h3V0Z"/><path d="M0 -112h24M0 -98h24M0 -93h24M0 -33h24M5 -109v8m7 -8v8m7 -8v8M12 -126v-6M6 -61v-23h12v23m-12 0h12M7 -9v-15q6 -10 11 0v15"/></g>
+ <g id="building"><path d="M0 0v-57h9v-6h15v6h7V0Z" fill="url(#win)"/></g>
+</defs>
+<g opacity=".7"><path d="M-26 243h1252M-10 251h310m38 0h350m300 0h220M-5 235h395l22 -7h298"/>
+<use href="#building" transform="translate(-7 233) scale(.76 1.25)"/><use href="#building" transform="translate(21 233) scale(.95 .72)"/><use href="#building" transform="translate(53 233) scale(1 .54)"/>
+<use href="#building" transform="translate(342 233) scale(.92 .65)"/><use href="#building" transform="translate(376 233) scale(.78 1.02)"/><use href="#building" transform="translate(403 233) scale(.91 .56)"/>
+<path d="M431 216l327 -4m-329 10l340 -4M452 223v16m25 -16v16m32 -16v16m34 -16v16m62 -16v16m30 -16v16m30 -16v16"/>
+<path d="M555 240l17 -138h3l9 138h-6l-6 -95 -11 95ZM646 239l14 -122h3l8 122h-5l-5 -88 -10 88Z"/>
+<path stroke-width="1.35" d="M571 113l-137 102m136 -90l-113 90m112 -80l-86 80m85 -72l-58 72m56 -60l-34 59m44 -99l62 99m-61 -83l43 83m-42 -67l25 67m57 -91l-59 90m57 -79l-40 79m39 -64l-21 64m29 -85l80 84m-79 -71l59 71m-58 -58l40 58"/>
+<use href="#building" transform="translate(989 237) scale(.8 1.5)"/><use href="#building" transform="translate(1019 237) scale(.8 1)"/>
+<g transform="translate(1048 238) scale(.94)"><use href="#tower"/><use href="#tower" x="114"/><path d="M24 0h20v-49q23 -50 50 0v49h20M24 -88h90m-90 -6h90m-89 32h9v-16h4v16h6m-20 29h11v-14h-11m90 -15h-9v-16h-4v16h-6m19 29h-11v-14h11M31 -94v-9h8v9m3 0v-19h53v19m3 0v-9h8v9M49 -111q19 -28 39 0m-19 -14v-8M43 -101h51M52 -4v-42q17 -36 34 0v42"/></g></g>
+<use href="#bird" transform="translate(482 171) scale(.7)"/><use href="#bird" transform="translate(512 139) scale(.56)"/><use href="#bird" transform="translate(1052 69) scale(.7)"/><use href="#bird" transform="translate(1085 48) scale(1.06)"/><use href="#bird" transform="translate(1128 78) scale(.58)"/></svg>

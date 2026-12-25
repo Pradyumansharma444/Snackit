@@ -1,0 +1,48 @@
+.dish-editor{display:grid;grid-template-columns:1.1fr 1fr;align-items:start;gap:20px}
+.dish-editor>*,.photo-fields,.campaigns button{min-width:0}
+.photo-fields,.studio-preferences{display:grid;gap:16px}
+.editor-actions{grid-column:1/-1;background:var(--surface);padding:14px 18px;position:sticky;bottom:8px;border:1px solid var(--line);border-radius:20px;z-index:1;box-shadow:0 6px 22px #2413040b}
+.gallery-heading,.photo-controls,.photo-strip,.studio-preferences h3,.dish-photos summary{display:flex;align-items:center;gap:8px}
+.gallery-heading{justify-content:space-between}
+.gallery-heading b{font-size:13px;border-radius:20px;background:var(--soft);color:var(--accent);padding:6px 12px}
+.dish-photos small,.campaigns small,.studio-preferences p{font-size:13px;color:var(--muted);line-height:1.5}
+.dish-photos .studio-preview{height:clamp(190px,21vw,290px)}
+.vd-dish .studio-preview.vd-photo{width:60px;height:60px;flex:none}
+.vd .form .photo-upload{display:flex;position:relative;align-items:center;justify-content:center;flex-direction:column;gap:6px;border:1.5px dashed var(--accent);border-radius:18px;text-align:center;cursor:pointer;background:var(--soft);overflow:hidden;padding:14px}
+.vd .form .photo-upload.empty{min-height:230px}
+.photo-upload svg{color:var(--accent)}
+.vd .form .photo-upload input[type=file]{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.photo-upload:focus-within{outline:3px solid var(--accent)}
+.photo-strip{overflow-x:auto;padding-block:5px}
+.photo-strip button{position:relative;flex:none;width:58px;height:58px;border-radius:14px;overflow:hidden;border:2px solid var(--line);display:flex;flex-direction:column}
+.photo-strip .studio-visual{border-radius:9px}
+.photo-strip svg{position:absolute;bottom:2px;left:2px;color:#ffda46;filter:drop-shadow(0 1px 2px black)}
+.photo-controls button,.timer-options button{border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px;min-height:40px;font-size:13px;font-weight:700;background:var(--surface)}
+.photo-controls button:first-child{margin-right:auto}
+.photo-controls button:last-child{color:#cc4231}
+.photo-themes,.campaigns,.timer-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.photo-themes button{text-transform:capitalize;font-weight:650;font-size:12px;border:2px solid transparent;border-radius:12px;padding:4px}
+.photo-themes span{display:grid;place-items:center;border-radius:8px;background:var(--paper);height:32px;margin-bottom:5px;color:#191919}
+.photo-themes span[data-frame=night],.photo-themes span[data-frame=plain]{color:var(--ink)}
+.photo-themes span[data-frame=night]{color:white}
+.campaigns{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.campaigns button{padding:20px;display:grid;gap:5px;text-align:left;border:1px solid var(--line);border-radius:20px;background:var(--surface);align-content:start}
+.campaigns svg{margin-bottom:9px;color:var(--accent)}
+.campaigns [aria-pressed=true],.timer-options [aria-pressed=true]{background:var(--soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.campaigns [aria-pressed=true],.photo-strip [aria-pressed=true],.photo-themes [aria-pressed=true],.timer-options [aria-pressed=true]{border-color:var(--accent)}
+.studio-settings{position:relative}
+.studio-settings i{position:absolute;top:0;right:1px;background:#16b179;border:2px solid var(--surface);width:12px;height:12px;border-radius:50%}
+.studio-preferences{margin-block:12px}
+.timer-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+.refresh-feedback{position:absolute;right:var(--space,16px);top:calc(100% + 8px);display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--surface);border-radius:24px;box-shadow:0 5px 18px #0002;font-size:14px;font-weight:700;padding:10px 17px;pointer-events:none}
+.refresh-feedback img{width:26px}
+@media(prefers-reduced-motion:no-preference){html[data-motion=full] .refresh-feedback img{animation:studio-bounce .55s infinite alternate}html[data-motion=full] .sync[aria-busy=true] svg{animation:workspace-spin .75s linear infinite}}
+@keyframes studio-bounce{to{transform:translateY(-4px) rotate(-20deg)}}
+@media(max-width:1050px){.dish-editor{grid-template-columns:minmax(0,1fr)}.campaigns{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.editor-actions{bottom:calc(70px + env(safe-area-inset-bottom));padding:10px}}
+@media(max-width:600px){.campaigns{gap:9px}.campaigns button{padding:14px}.campaigns strong{font-size:14px}.photo-themes{gap:1px}.photo-themes button{font-size:11px}.vd .vd-head .round{flex-shrink:0}.vd .vd-head{gap:6px}.dish-editor{gap:12px}}
+@media print{.editor-actions,.refresh-feedback{display:none}}
+.dish-specifics summary,.dish-photos summary{cursor:pointer;font-weight:700;color:var(--accent)}
+.dish-specifics>div{padding-block:14px}
+.dish-editor .editor-actions{justify-content:flex-end}
+.campaign-empty p{max-width:52ch;margin-inline:auto}

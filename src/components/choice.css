@@ -1,0 +1,112 @@
+.sn-choice {
+  display: block;
+  min-width: 0;
+  position: relative;
+  width: 100%;
+}
+.sn-choice select {
+  position: absolute !important;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+}
+.sn-choice > button,
+.sn-options button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  gap: 8px;
+  width: 100%;
+  font: 550 16px/1.35 var(--font-sans);
+  min-height: 46px;
+  border-radius: 12px;
+  padding: 10px 12px;
+  color: var(--ink);
+}
+.sn-choice > button {
+  border: 1px solid var(--line);
+  background: var(--raised);
+}
+.sn-choice > button span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sn-choice svg {
+  flex: none;
+}
+.sn-choice > button[aria-expanded='true'] {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--soft);
+}
+.sn-options {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  max-width: none;
+  overflow: auto;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  box-shadow: 0 14px 50px #23190523;
+  border-radius: 18px;
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+.sn-options::backdrop {
+  background: transparent;
+}
+.sn-options [role='listbox'] {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  padding: 6px;
+}
+.sn-options button {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.sn-options button:hover,
+.sn-options button:focus-visible {
+  background: var(--paper);
+  outline-offset: -2px;
+}
+.sn-options button[aria-selected='true'] {
+  background: var(--soft);
+  color: var(--accent);
+  font-weight: 750;
+}
+.sn-options b {
+  display: none;
+}
+@media (max-width: 620px) {
+  .sn-options {
+    border-radius: 24px 24px 0 0;
+    padding: 10px 10px calc(16px + env(safe-area-inset-bottom));
+  }
+  .sn-options::backdrop {
+    background: #120e0b66;
+  }
+  .sn-options b {
+    display: block;
+    font: 800 20px var(--font-display);
+    padding: 6px 12px 12px;
+  }
+  .sn-options button {
+    min-height: 52px;
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion='full'] .sn-options[open] {
+    animation: sn-pop 0.16s ease-out;
+  }
+  @keyframes sn-pop {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+}

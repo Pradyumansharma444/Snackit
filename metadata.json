@@ -1,0 +1,6 @@
+{
+  "name": "StreetPulse — Hyperlocal Food Discovery & Verified Vendor Intelligence",
+  "description": "Hyperlocal food discovery platform connecting customers with nearby street-food stalls, local vendors, and restaurants using verified QR check-ins, real menu prices, and AI review intelligence.",
+  "requestFramePermissions": ["geolocation", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

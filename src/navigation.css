@@ -1,0 +1,177 @@
+/* The two floating surfaces share a baseline and leave their outer edges tappable. */
+@media (max-width: 760px) {
+  html {
+    scroll-padding-bottom: calc(94px + env(safe-area-inset-bottom));
+  }
+  .mobile-nav {
+    --size: clamp(60px, 16.5vw, 66px);
+    --selected: #fff0d7;
+    --icon: #29231e;
+    --accent-tab: #ffbd3b;
+    --inactive: #615b56;
+    --shadow: 0 3px 18px #311b0a17, 0 1px 5px #311b0a12;
+    position: fixed;
+    z-index: 25;
+    inset: auto 0 calc(12px + env(safe-area-inset-bottom));
+    max-width: 490px;
+    margin-inline: auto;
+    padding-inline: clamp(9px, 3.1vw, 16px);
+    display: flex;
+    align-items: center;
+    gap: clamp(7px, 2.3vw, 12px);
+    pointer-events: none;
+    transition: transform 0.32s var(--glide);
+  }
+  [data-theme='dark'] .mobile-nav {
+    --selected: #443427;
+    --icon: #fff6e9;
+    --inactive: #c5c3ce;
+    --shadow: 0 3px 18px #0006, 0 1px 5px #0003;
+  }
+  .mobile-nav[data-hidden='true']:not(:has(:focus-visible)) {
+    transform: translate3d(
+      0,
+      calc(100% + 38px + env(safe-area-inset-bottom)),
+      0
+    );
+    transition-duration: 0.21s;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.65, 1);
+  }
+  .nav-tabs,
+  .account-tab {
+    pointer-events: auto;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    border-radius: 999px;
+    height: var(--size);
+  }
+  .nav-tabs {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    padding: 3px;
+  }
+  .nav-track {
+    position: absolute;
+    inset: 3px;
+    pointer-events: none;
+  }
+  .nav-track i {
+    display: block;
+    height: 100%;
+    width: 25%;
+    border-radius: 999px;
+    background: var(--selected);
+    transition:
+      transform 0.39s cubic-bezier(0.25, 0.94, 0.32, 1.055),
+      opacity 0.17s;
+  }
+  .mobile-nav button {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 999px;
+    gap: 3px;
+    min-width: 0;
+    font-size: clamp(10px, 2.78vw, 11.5px);
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--inactive);
+    transition:
+      color 0.16s,
+      background-color 0.22s;
+  }
+  .nav-tabs button {
+    flex: 1;
+  }
+  .account-tab {
+    width: var(--size);
+  }
+  .mobile-nav button[aria-current] {
+    color: var(--icon);
+    font-weight: 850;
+  }
+  .account-tab[aria-current] {
+    background: var(--selected);
+    border-color: var(--accent-tab);
+  }
+  .mobile-nav svg {
+    height: clamp(22px, 6.4vw, 25px);
+    width: auto;
+  }
+  .mobile-nav .paint,
+  .mobile-nav .cut {
+    transition: fill 0.2s;
+  }
+  .mobile-nav .glint {
+    stroke: transparent;
+  }
+  .mobile-nav [aria-current] .glint {
+    stroke: #fff;
+  }
+  .mobile-nav [aria-current] .paint {
+    fill: var(--accent-tab);
+    stroke: #352113;
+  }
+  .mobile-nav [aria-current] .cut {
+    fill: var(--surface);
+    stroke: #352113;
+  }
+  .mobile-nav [aria-current] svg {
+    animation: tab-tap 0.45s var(--glide);
+    stroke: #352113;
+    transform-origin: center bottom;
+  }
+  .mobile-nav [aria-current] .paint ~ path:not(.glint) {
+    stroke: #352113;
+  }
+  [data-theme='dark'] .mobile-nav [aria-current] svg {
+    stroke: var(--icon);
+  }
+  [data-theme='dark'] .mobile-nav [aria-current] .paint {
+    stroke: var(--icon);
+  }
+  @keyframes tab-tap {
+    0% {
+      transform: translateY(1px) rotate(0);
+    }
+    34% {
+      transform: translateY(-3px) rotate(-9deg);
+    }
+    65% {
+      transform: translateY(0) rotate(5deg);
+    }
+    100% {
+      transform: none;
+    }
+  }
+  .mobile-nav button:focus-visible {
+    outline-offset: -3px;
+  }
+  .mobile-nav button:active svg {
+    translate: 0 1px;
+  }
+  .site-foot {
+    padding-bottom: calc(110px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 760px) {
+  .mobile-nav:before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    inset: -12px 0 calc(-12px - env(safe-area-inset-bottom));
+    background: linear-gradient(
+      transparent,
+      color-mix(in srgb, var(--canvas) 83%, transparent) 39%,
+      var(--canvas)
+    );
+  }
+}

@@ -1,0 +1,127 @@
+.food-switch {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+  margin: 16px 0;
+  max-width: 100%;
+}
+.food-switch button {
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 6px 17px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 750;
+  transition:
+    background 0.18s,
+    color 0.18s;
+}
+.food-switch button[data-diet='veg'] {
+  --food: #08713c;
+}
+.food-switch button[data-diet='non_veg'] {
+  --food: #b83123;
+}
+.food-switch button[aria-pressed='true'] {
+  background: var(--food, var(--ink));
+  color: var(--surface);
+}
+.food-switch button[data-diet]:not([data-diet='all'])[aria-pressed='true'] {
+  color: #fff;
+  --mark: white;
+}
+.food-switch i {
+  width: 15px;
+  height: 15px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--mark, var(--food));
+  border-radius: 4px;
+}
+.food-switch i:after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  background: var(--mark, var(--food));
+  border-radius: 50%;
+}
+.food-switch button[data-diet='non_veg'] i:after {
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  border-radius: 0;
+  width: 9px;
+  height: 8px;
+}
+@media (max-width: 600px) {
+  .food-switch {
+    display: flex;
+    width: 100%;
+  }
+  .food-switch button {
+    flex: 1;
+    padding-inline: 3px;
+    white-space: nowrap;
+    font-size: 13px;
+  }
+}
+.diet-feature {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: stretch;
+  overflow: hidden;
+  border-radius: 24px;
+  background: linear-gradient(110deg, #ffe9ae, #ffbe65);
+  color: #321b0a;
+}
+.diet-feature > div:first-child {
+  padding: clamp(18px, 3vw, 44px);
+  align-self: center;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.diet-feature small {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 800;
+}
+.diet-feature h2 {
+  font-size: clamp(23px, 3.4vw, 48px);
+  margin: 10px 0;
+}
+.diet-feature p {
+  margin-bottom: 18px;
+}
+.diet-feature .diet-cover {
+  width: 100%;
+  height: 100%;
+  min-height: 190px;
+  max-height: 310px;
+  object-fit: cover;
+  align-self: center;
+}
+@media (max-width: 600px) {
+  .diet-feature {
+    grid-template-columns: 1.5fr 1fr;
+  }
+  .diet-feature .solid {
+    padding: 10px;
+    font-size: 13px;
+  }
+  .diet-feature p {
+    font-size: 13px;
+  }
+}
+.diet-feature {
+  margin-bottom: 24px;
+}
+.diet-feature + section {
+  margin-top: 24px;
+}
